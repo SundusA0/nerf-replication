@@ -915,6 +915,10 @@ On an Apple Silicon Mac, create the environment from a native arm64 Python.
 An Intel build of Python running under Rosetta can only install PyTorch 2.2.2,
 the last release with Intel macOS wheels, and that release predates NumPy 2.
 
+## Reproduction checklist
+
+For a comparison with the published Lego results, record the repository commit, Python and PyTorch versions, device, dataset source and image resolution, training iteration count, ray batch size, random seed and checkpoint used for evaluation. Report the evaluated view subset and whether the LPIPS weights are pretrained. Keep smoke-test results separate from full-resolution benchmark results. When comparing the frequency and hash encodings under a time budget, use the same device, scene, image resolution and evaluation protocol; report both elapsed training time and completed steps. The synthetic sphere smoke test does not require the external Lego dataset.
+
 ## Reference
 
 B. Mildenhall, P. P. Srinivasan, M. Tancik, J. T. Barron, R. Ramamoorthi and
