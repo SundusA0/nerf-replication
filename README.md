@@ -1,5 +1,7 @@
 # nerf-replication
 
+[![Tests](https://github.com/SundusA0/nerf-replication/actions/workflows/tests.yml/badge.svg)](https://github.com/SundusA0/nerf-replication/actions/workflows/tests.yml)
+
 A from-scratch PyTorch replication of *NeRF: Representing Scenes as Neural
 Radiance Fields for View Synthesis* (Mildenhall et al., ECCV 2020,
 [arXiv:2003.08934](https://arxiv.org/abs/2003.08934)).
@@ -914,6 +916,18 @@ python scripts/00_smoke_test.py
 On an Apple Silicon Mac, create the environment from a native arm64 Python.
 An Intel build of Python running under Rosetta can only install PyTorch 2.2.2,
 the last release with Intel macOS wheels, and that release predates NumPy 2.
+
+## CPU test environment
+
+GitHub Actions runs the test suite on Linux with Python 3.11 and CPU-only PyTorch. The direct test dependencies are constrained in `requirements-ci.txt`. To reproduce that environment in a fresh Python 3.11 virtual environment on Linux:
+
+```bash
+python -m pip install torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+python -m pip install -e ".[dev]" -c requirements-ci.txt
+python -m pytest -q
+```
+
+The constraints specify direct dependencies, not a complete transitive lockfile. The workflow records the resolved environment with `pip freeze`. These tests do not require a GPU or AWS credentials and are not a full paper replication.
 
 ## Reproduction checklist
 
