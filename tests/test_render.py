@@ -484,3 +484,16 @@ def test_render_image_keeps_no_gradients():
     model = NeRF(depth=2, width=16, skip=0)
     out = render_image(model, model, 4, 4, 5.0, torch.eye(4), NEAR, FAR, 8, 8)
     assert not out.rgb.requires_grad
+
+
+def test_single_sample_volume_render():
+    # The final interval convention must also work without preceding intervals.
+    t = torch.tensor([[2.0], [2.0]], dtype=F64)
+    sigma = torch.tensor([[0.0], [1.0]], dtype=F64)
+    rgb = torch.tensor([[[0.2, 0.4, 0.6]], [[0.2, 0.4, 0.6]]], dtype=F64)
+    out = volume_render(sigma, rgb, t, unit_dirs(2), white_background=True)
+    assert out.weights.shape == (2, 1)
+    assert torch.equal(out.acc, torch.tensor([0.0, 1.0], dtype=F64))
+    assert torch.allclose(out.rgb[0], torch.ones(3, dtype=F64))
+    assert torch.allclose(out.rgb[1], rgb[1, 0])
+    assert torch.equal(out.depth, torch.tensor([0.0, 2.0], dtype=F64))
