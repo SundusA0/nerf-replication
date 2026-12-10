@@ -1,0 +1,11 @@
+# CPU test environment for Python 3.11; direct dependency constraints.
+# PyTorch CPU wheels are installed separately in the CI workflow.
+torch==2.5.1
+torchvision==0.20.1
+numpy==1.26.4
+pillow==11.1.0
+lpips==0.1.4
+scikit-image==0.24.0
+scipy==1.13.1
+pytest==8.3.5
+boto3==1.37.38
