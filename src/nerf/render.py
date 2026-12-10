@@ -120,7 +120,7 @@ def volume_render(
     # The last sample has no next sample to close its interval. As in the
     # reference implementation it gets an effectively infinite one, so any
     # density at the last sample is completely opaque.
-    last = torch.full_like(deltas[..., :1], 1e10)
+    last = torch.full_like(t_vals[..., -1:], 1e10)
     deltas = torch.cat([deltas, last], dim=-1)
     # t is in units of the (possibly non-unit) direction; convert to length.
     deltas = deltas * rays_d.norm(dim=-1, keepdim=True)
